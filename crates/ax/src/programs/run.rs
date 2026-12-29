@@ -144,6 +144,7 @@ pub(super) fn command(program: &Path, args: &[impl AsRef<OsStr>], env: &[(String
     let (program, script) = unwrapped(program, path).unwrap_or_else(|| (program.to_owned(), None));
     let mut command = Command::new(program);
     command.args(script).args(args).env_clear().envs(env.iter().cloned()).stdin(Stdio::null());
+    kelvin_engine::command_line::without_a_window(&mut command);
     command
 }
 

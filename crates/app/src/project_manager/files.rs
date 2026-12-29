@@ -197,7 +197,7 @@ fn start_drawing_sheet_editor(path: Option<&Path>) -> std::io::Result<()> {
         return Ok(());
     }
     match drawing_sheet_editor_command(path) {
-        Some((program, arguments)) => std::process::Command::new(program).args(arguments).spawn().map(|_| ()),
+        Some((program, arguments)) => kelvin_engine::command_line::without_a_window(&mut std::process::Command::new(program)).args(arguments).spawn().map(|_| ()),
         None => Ok(()),
     }
 }
